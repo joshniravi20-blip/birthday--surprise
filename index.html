@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Favourite Person 🤍</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: #ffeef5;
+    color: #5c3040;
+    overflow-x: hidden;
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+    opacity: 0.7;
+    z-index: 1;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Main container */
+.container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.page {
+    width: 100%;
+    max-width: 430px;
+    min-height: 700px;
+    background: rgba(255,255,255,0.75);
+    border-radius: 30px;
+    padding: 35px 25px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(150,70,100,0.15);
+    display: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.page.active {
+    display: block;
+    animation: appear 0.8s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* First page */
+.small {
+    margin-top: 45px;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    margin: 25px 0 10px;
+    color: #9b4868;
+}
+
+.subtitle {
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Cake */
+.cake {
+    margin: 65px auto 35px;
+    width: 190px;
+    height: 110px;
+    position: relative;
+}
+
+.cake-body {
+    position: absolute;
+    bottom: 0;
+    width: 190px;
+    height: 90px;
+    background: #f5a9c4;
+    border-radius: 15px 15px 25px 25px;
+    box-shadow: inset 0 -15px rgba(190,80,120,0.15);
+}
+
+.cake-top {
+    position: absolute;
+    top: 0;
+    width: 190px;
+    height: 45px;
+    background: #ffd6e4;
+    border-radius: 50%;
+}
+
+.cream {
+    position: absolute;
+    top: 30px;
+    width: 190px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+}
+
+.candle {
+    position: absolute;
+    width: 10px;
+    height: 45px;
+    background: #fff;
+    top: -35px;
+    border-radius: 5px;
+}
+
+.candle:nth-child(1) {
+    left: 55px;
+}
+
+.candle:nth-child(2) {
+    left: 90px;
+}
+
+.candle:nth-child(3) {
+    left: 125px;
+}
+
+.flame {
+    position: absolute;
+    width: 15px;
+    height: 20px;
+    background: #ffb347;
+    border-radius: 50% 50% 50% 50%;
+    top: -20px;
+    left: -3px;
+    animation: flame 0.6s infinite alternate;
+}
+
+@keyframes flame {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(0.75);
+    }
+}
+
+/* Buttons */
+button {
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    background: #d96b91;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 25px;
+    box-shadow: 0 8px 20px rgba(200,80,120,0.2);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    background: #c6537c;
+}
+
+/* Letter */
+.envelope {
+    font-size: 70px;
+    margin: 45px 0 20px;
+}
+
+.letter {
+    background: #fff8fb;
+    border-radius: 20px;
+    padding: 25px;
+    text-align: left;
+    line-height: 1.8;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    box-shadow: 0 8px 20px rgba(120,50,80,0.08);
+}
+
+/* Memories */
+.memory-title {
+    margin-top: 30px;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    color: #9b4868;
+}
+
+.photo-box {
+    margin: 30px auto;
+    width: 90%;
+    height: 270px;
+    border-radius: 25px;
+    border: 3px dashed #e3a0b8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: #fff5f8;
+}
+
+.photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-text {
+    color: #b66b86;
+    font-size: 14px;
+}
+
+/* Final page */
+.final-heart {
+    font-size: 90px;
+    margin-top: 80px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    0%,100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+.final-text {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    line-height: 1.5;
+    color: #934564;
+    margin-top: 25px;
+}
+
+.signature {
+    margin-top: 45px;
+    font-size: 16px;
+    font-style: italic;
+}
+
+/* Page counter */
+.counter {
+    position: absolute;
+    bottom: 18px;
+    left: 0;
+    right: 0;
+    font-size: 12px;
+    color: #b77a91;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating hearts -->
+<div class="heart" style="left:10%; animation-delay:0s;">♡</div>
+<div class="heart" style="left:25%; animation-delay:2s;">♥</div>
+<div class="heart" style="left:45%; animation-delay:4s;">♡</div>
+<div class="heart" style="left:65%; animation-delay:1s;">♥</div>
+<div class="heart" style="left:85%; animation-delay:3s;">♡</div>
+
+
+<div class="container">
+
+    <!-- PAGE 1 -->
+    <section class="page active" id="page1">
+
+        <p class="small">A LITTLE SURPRISE FOR YOU 🤍</p>
+
+        <h1>Advance Happy Birthday<br>My Love</h1>
+
+        <p class="subtitle">
+            Someone very special was born on
+            <br>
+            <b>13 • 09 • 2004</b>
+            <br><br>
+            and somehow, I got lucky enough
+            to have him in my life. 🥹
+        </p>
+
+        <div class="cake">
+
+            <div class="candle">
+                <div class="flame"></div>
+            </div>
+
+            <div class="candle">
+                <div class="flame"></div>
+            </div>
+
+            <div class="candle">
+                <div class="flame"></div>
+            </div>
+
+            <div class="cake-top"></div>
+            <div class="cream"></div>
+            <div class="cake-body"></div>
+
+        </div>
+
+        <button onclick="nextPage()">Open Your Surprise 💌</button>
+
+        <div class="counter">1 / 4</div>
+    </section>
+
+
+    <!-- PAGE 2 -->
+    <section class="page" id="page2">
+
+        <div class="envelope">💌</div>
+
+        <h1>Words From My Heart</h1>
+
+        <div class="letter">
+
+            Happy birthday to the person who means
+            more to me than words can ever explain. 🤍
+
+            <br><br>
+
+            I don't know what the future has planned
+            for us, but I know one thing — I want to
+            keep making memories with you.
+
+            <br><br>
+
+            Thank you for being there, for making me
+            smile, for listening to me and simply for
+            being you.
+
+            <br><br>
+
+            You are not just someone I love.
+            You are one of my favourite parts of my life. 🫶🏻
+
+            <br><br>
+
+            I hope this new year of your life brings
+            you happiness, success and everything
+            your heart wishes for.
+
+            <br><br>
+
+            <b>Advance Happy Birthday, my favourite person. 🤍</b>
+
+        </div>
+
+        <button onclick="nextPage()">Our Memories 📸</button>
+
+        <div class="counter">2 / 4</div>
+    </section>
+
+
+    <!-- PAGE 3 -->
+    <section class="page" id="page3">
+
+        <p class="small">A FEW OF MY FAVOURITE MEMORIES</p>
+
+        <h2 class="memory-title">
+            Us. Always Us. 🤍
+        </h2>
+
+        <div class="photo-box">
+
+            <!-- Replace this with your photo -->
+            <img src="photo of us.jpeg" alt="Our memory">
+
+        </div>
+
+        <p class="photo-text">
+            Every picture has a story,
+            and every story has you. 🫶🏻
+        </p>
+
+        <button onclick="nextPage()">One Last Thing 💗</button>
+
+        <div class="counter">3 / 4</div>
+    </section>
+
+
+    <!-- PAGE 4 -->
+    <section class="page" id="page4">
+
+        <div class="final-heart">❤️</div>
+
+        <p class="final-text">
+
+            Maybe some stories are meant
+            to carry only one name...
+
+            <br><br>
+
+            <b>Mine carries yours. 🕊️</b>
+
+        </p>
+
+        <p class="signature">
+            Forever grateful that it's you. 🤍
+        </p>
+
+        <button onclick="restart()">Read Again ↻</button>
+
+        <div class="counter">4 / 4</div>
+    </section>
+
+</div>
+
+
+<script>
+
+let currentPage = 1;
+
+function nextPage() {
+
+    document.getElementById("page" + currentPage)
+        .classList.remove("active");
+
+    currentPage++;
+
+    if (currentPage > 4) {
+        currentPage = 1;
+    }
+
+    document.getElementById("page" + currentPage)
+        .classList.add("active");
+}
+
+function restart() {
+
+    document.getElementById("page" + currentPage)
+        .classList.remove("active");
+
+    currentPage = 1;
+
+    document.getElementById("page1")
+        .classList.add("active");
+}
+
+</script>
+
+</body>
+</html>
